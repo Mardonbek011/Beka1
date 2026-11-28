@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гулмира цветы — Магазин цветов и растений</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ШАПКА / HEADER -->
+  <header class="header">
+    <div class="top-bar">
+      <div class="container top-bar-content">
+        <span>📍 Доставка цветов | 📞 <a href="https://wa.me/77782839899" style="color:#fef08a;text-decoration:none;font-weight:700;">+7 778 283 98 99</a> | Ежедневно 08:00–22:00</span>
+        <div class="top-socials">
+          <a href="https://tiktok.com/@svety_gul_gulmira8831" target="_blank" rel="noopener">TikTok: @svety_gul_gulmira8831</a>
+          <a href="https://instagram.com/svety_gul_gulmira8831" target="_blank" rel="noopener">Instagram: @svety_gul_gulmira8831</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-header">
+      <div class="container nav-wrapper">
+        <a href="#home" class="logo" onclick="navigateTo('home')">
+          <span class="logo-icon">🌸</span>
+          <span class="logo-text">Гулмира <span>цветы</span></span>
+        </a>
+
+        <!-- Мобильная кнопка меню -->
+        <button class="burger-btn" id="burgerBtn" onclick="toggleMobileMenu()" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+
+        <!-- Навигация по разделам -->
+        <nav class="nav-menu" id="navMenu">
+          <a href="#home" class="nav-link active" onclick="navigateTo('home')">Главная</a>
+          <a href="#catalog" class="nav-link" onclick="navigateTo('catalog')">Каталог</a>
+          <a href="#elka" class="nav-link" onclick="navigateTo('elka')">Ёлки</a>
+          <a href="#decorative" class="nav-link" onclick="navigateTo('decorative')">Декоративные цветы</a>
+          <a href="#outdoor" class="nav-link" onclick="navigateTo('outdoor')">Уличные цветы</a>
+          <a href="#blooming" class="nav-link" onclick="navigateTo('blooming')">Цветущие цветы</a>
+          <a href="#fertilizers" class="nav-link" onclick="navigateTo('fertilizers')">Удобрения</a>
+          <a href="#delivery" class="nav-link" onclick="navigateTo('delivery')">Доставка и Оплата</a>
+          <a href="#reviews" class="nav-link" onclick="navigateTo('reviews')">Отзывы</a>
+          <a href="#about" class="nav-link" onclick="navigateTo('about')">О нас</a>
+          <a href="#contacts" class="nav-link" onclick="navigateTo('contacts')">Контакты</a>
+          <a href="#admin" class="nav-link admin-nav-btn" onclick="navigateTo('admin')">Админ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="cart-trigger-btn" onclick="openCartModal()" aria-label="Корзина">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" id="cartCountBadge">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- 1. СТРАНИЦА: ГЛАВНАЯ (СРАЗУ КАТАЛОГ ПО 2 ТОВАРА В СТРОКЕ) -->
+    <section id="page-home" class="page-section active">
+      <div class="container section-padding">
+        <div class="home-direct-header">
+          <span class="badge-pill">🌸 Магазин живых цветов и растений</span>
+          <h1 class="main-store-title">Каталог товаров «Гулмира цветы»</h1>
+          <p class="section-desc">Выберите понравившиеся товары, добавляйте в корзину и сразу переходите в WhatsApp без лишних форм!</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterHomeCatalog('all', this)">Все товары</button>
+          <button class="filter-btn" onclick="filterHomeCatalog('Ёлка', this)">🎄 Ёлки</button>
+          <button class="filter-btn" onclick="filterHomeCatalog('Декоративные цветы', this)">🌺 Декоративные цветы</button>
+          <button class="filter-btn" onclick="filterHomeCatalog('Уличные цветы', this)">🌻 Уличные цветы</button>
+          <button class="filter-btn" onclick="filterHomeCatalog('Цветущие цветы', this)">🌸 Цветущие цветы</button>
+          <button class="filter-btn" onclick="filterHomeCatalog('Удобрение', this)">🌱 Удобрения</button>
+        </div>
+
+        <!-- Сетка строго по 2 товара в ряд -->
+        <div class="products-grid two-columns-grid" id="homeProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. СТРАНИЦА: КАТАЛОГ -->
+    <section id="page-catalog" class="page-section">
+      <div class="container section-padding">
+        <h1 class="page-heading">Полный каталог товаров</h1>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterCatalog('all', this)">Все категории</button>
+          <button class="filter-btn" onclick="filterCatalog('Ёлка', this)">🎄 Ёлки</button>
+          <button class="filter-btn" onclick="filterCatalog('Декоративные цветы', this)">🌺 Декоративные цветы</button>
+          <button class="filter-btn" onclick="filterCatalog('Уличные цветы', this)">🌻 Уличные цветы</button>
+          <button class="filter-btn" onclick="filterCatalog('Цветущие цветы', this)">🌸 Цветущие цветы</button>
+          <button class="filter-btn" onclick="filterCatalog('Удобрение', this)">🌱 Удобрения</button>
+        </div>
+        <div class="products-grid two-columns-grid" id="allProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. СТРАНИЦА: ЁЛКИ -->
+    <section id="page-elka" class="page-section">
+      <div class="container section-padding">
+        <div class="category-banner-header">
+          <h1>🎄 Ёлки и хвойные композиции</h1>
+          <p>Праздничные живые ели в горшках, сосны и хвойные растения в полный рост.</p>
+        </div>
+        <div class="products-grid two-columns-grid" id="elkaGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. СТРАНИЦА: ДЕКОРАТИВНЫЕ ЦВЕТЫ -->
+    <section id="page-decorative" class="page-section">
+      <div class="container section-padding">
+        <div class="category-banner-header">
+          <h1>🌺 Декоративные цветы и комнатные растения</h1>
+          <p>Орхидеи, фикусы, антуриумы и цветущие растения для уюта.</p>
+        </div>
+        <div class="products-grid two-columns-grid" id="decorativeGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. СТРАНИЦА: УЛИЧНЫЕ ЦВЕТЫ -->
+    <section id="page-outdoor" class="page-section">
+      <div class="container section-padding">
+        <div class="category-banner-header">
+          <h1>🌻 Уличные цветы и саженцы</h1>
+          <p>Морозостойкие садовые розы, петунии и кустарники для открытого грунта.</p>
+        </div>
+        <div class="products-grid two-columns-grid" id="outdoorGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5.5. СТРАНИЦА: ЦВЕТУЩИЕ ЦВЕТКИ -->
+    <section id="page-blooming" class="page-section">
+      <div class="container section-padding">
+        <div class="category-banner-header">
+          <h1>🌸 Цветущие цветы</h1>
+          <p>Яркие цветущие растения в горшках и букетах для дома, подарка и особого настроения.</p>
+        </div>
+        <div class="products-grid two-columns-grid" id="bloomingGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. СТРАНИЦА: УДОБРЕНИЯ -->
+    <section id="page-fertilizers" class="page-section">
+      <div class="container section-padding">
+        <div class="category-banner-header">
+          <h1>🌱 Профессиональные удобрения</h1>
+          <p>Комплексная подкормка, органические стимуляторы роста и грунты.</p>
+        </div>
+        <div class="products-grid two-columns-grid" id="fertilizersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. СТРАНИЦА: ДОСТАВКА И ОПЛАТА -->
+    <section id="page-delivery" class="page-section">
+      <div class="container section-padding">
+        <h1 class="page-heading">Доставка и Оплата</h1>
+        <div class="info-cards-grid">
+          <div class="info-card">
+            <div class="info-card-icon">🚗</div>
+            <h3>Быстрая доставка</h3>
+            <p>Бережная доставка по городу и области в специальных контейнерах.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">💳</div>
+            <h3>Оплата</h3>
+            <p>Kaspi QR, Kaspi Gold, банковский перевод или наличными курьеру.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">📲</div>
+            <h3>Заказ сразу в WhatsApp</h3>
+            <p>Выбирайте товары и отправляйте сформированный заказ в 1 клик прямо в чат.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. СТРАНИЦА: ОТЗЫВЫ -->
+    <section id="page-reviews" class="page-section">
+      <div class="container section-padding">
+        <h1 class="page-heading">Отзывы клиентов</h1>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <p class="review-text">«Заказывали ёлку в горшке и декоративные орхидеи. Растения шикарные, доставили очень быстро!»</p>
+            <div class="review-author">— Айдана М.</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <p class="review-text">«Отличные удобрения и саженцы роз. Цены в тенге радуют, растения прижились отлично.»</p>
+            <div class="review-author">— Канат С.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. СТРАНИЦА: О НАС -->
+    <section id="page-about" class="page-section">
+      <div class="container section-padding">
+        <h1 class="page-heading">О магазине «Гулмира цветы»</h1>
+        <div class="about-flex">
+          <div class="about-text">
+            <h2>С любовью к каждому цветку</h2>
+            <p>Магазин «Гулмира цветы» предлагает живые ёлки, декоративные комнатные растения, саженцы и проверенные удобрения по доступным ценам в тенге.</p>
+            <div class="stats-row">
+              <div class="stat-item">
+                <span class="stat-num">5000+</span>
+                <span class="stat-lbl">Довольных заказов</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">100%</span>
+                <span class="stat-lbl">Свежесть растений</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. СТРАНИЦА: КОНТАКТЫ -->
+    <section id="page-contacts" class="page-section">
+      <div class="container section-padding">
+        <h1 class="page-heading">Контакты</h1>
+        <div class="contacts-grid">
+          <div class="contact-info-panel">
+            <div class="contact-item">
+              <div class="c-icon">📞</div>
+              <div>
+                <h4>WhatsApp / Телефон (основной):</h4>
+                <a href="https://wa.me/77782839899" class="phone-link">+7 778 283 98 99</a>
+                <br>
+                <a href="tel:+77782839899" style="font-size:13px; color:#64748b; text-decoration:none;">Позвонить: +7 778 283 98 99</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="c-icon">📱</div>
+              <div>
+                <h4>Дополнительный WhatsApp / Телефон:</h4>
+                <a href="https://wa.me/77085006666" class="phone-link" style="font-size:18px;">+7 708 500 6666</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="c-icon">📷</div>
+              <div>
+                <h4>Инстаграм:</h4>
+                <a href="https://instagram.com/svety_gul_gulmira8831" target="_blank" rel="noopener">@svety_gul_gulmira8831</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="c-icon">🎵</div>
+              <div>
+                <h4>TikTok:</h4>
+                <a href="https://tiktok.com/@svety_gul_gulmira8831" target="_blank" rel="noopener">@svety_gul_gulmira8831</a>
+              </div>
+            </div>
+            <a href="https://wa.me/77782839899" target="_blank" class="btn btn-whatsapp w-100" style="margin-top:20px; text-align:center;">
+              Написать в WhatsApp (+7 778 283 98 99)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. СТРАНИЦА: АДМИН-ПАНЕЛЬ -->
+    <section id="page-admin" class="page-section">
+      <div class="container section-padding">
+        <!-- Блок авторизации -->
+        <div id="adminLoginBlock" class="admin-auth-card">
+          <div class="auth-icon">🔐</div>
+          <h2>Вход для администратора / продавца</h2>
+          <p class="auth-hint">Введите пароль для управления товарами (без ограничений на количество)</p>
+          <div class="form-group">
+            <label>Пароль:</label>
+            <input type="password" id="adminPass" placeholder="Введите пароль" autocomplete="off" onkeydown="if(event.key==='Enter') loginAdmin()">
+          </div>
+          <button class="btn btn-primary w-100" onclick="loginAdmin()">Войти в панель</button>
+        </div>
+
+        <!-- Рабочая зона админа -->
+        <div id="adminDashboardBlock" class="admin-dashboard d-none">
+          <div class="admin-topbar">
+            <div>
+              <h2>Управление товарами «Гулмира цветы»</h2>
+              <span class="admin-status-badge">Доступ открыт (Администратор)</span>
+            </div>
+            <button class="btn btn-outline" onclick="logoutAdmin()">Выйти</button>
+          </div>
+
+          <!-- Форма добавления/редактирования -->
+          <div class="admin-form-card">
+            <h3 id="adminFormTitle">➕ Добавить новый товар</h3>
+            <input type="hidden" id="editProductId" value="">
+
+            <div class="admin-grid-form">
+              <div class="form-group">
+                <label>Название товара:</label>
+                <input type="text" id="prodTitle" placeholder="Например: Праздничная ель в горшке" required>
+              </div>
+
+              <div class="form-group">
+                <label>Категория:</label>
+                <select id="prodCategory">
+                  <option value="Ёлка">Ёлка</option>
+                  <option value="Декоративные цветы">Декоративные цветы</option>
+                  <option value="Уличные цветы">Уличные цветы</option>
+                  <option value="Цветущие цветы">Цветущие цветы</option>
+                  <option value="Удобрение">Удобрение</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Цена (в ₸ тенге):</label>
+                <input type="number" id="prodPrice" placeholder="5000" required>
+              </div>
+
+              <div class="form-group">
+                <label>Способ выбора фото:</label>
+                <div class="photo-type-selector">
+                  <label><input type="radio" name="photoSource" value="file" checked onchange="togglePhotoSource()"> Из галереи (Файл)</label>
+                  <label><input type="radio" name="photoSource" value="url" onchange="togglePhotoSource()"> По ссылке (URL)</label>
+                </div>
+              </div>
+
+              <!-- Загрузка файла из галереи устройства с автосжатием и предпросмотром -->
+              <div class="form-group full-width" id="fileInputContainer">
+                <label>Выберите фото из галереи (будет оптимизировано и показано во весь рост):</label>
+                <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageFileUpload(event)">
+                <div id="fileUploadStatus" class="upload-status-text"></div>
+              </div>
+
+              <!-- Ввод ссылки -->
+              <div class="form-group full-width d-none" id="urlInputContainer">
+                <label>Ссылка на фото (URL):</label>
+                <input type="url" id="prodImageUrl" placeholder="https://..." oninput="updateUrlPreview()">
+              </div>
+
+              <!-- Превью фото прямо в админке -->
+              <div class="form-group full-width preview-container-box">
+                <label>Предпросмотр фото в квадратике (в полный рост без обрезки):</label>
+                <div class="admin-img-preview-box">
+                  <img id="adminPhotoPreview" src="https://images.unsplash.com/photo-1543257580-7269da773bf5?auto=format&fit=crop&w=600&q=80" alt="Предпросмотр">
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Краткое описание товара:</label>
+                <textarea id="prodDescription" rows="2" placeholder="Особенности, размеры, сорт..."></textarea>
+              </div>
+            </div>
+
+            <div class="admin-form-actions">
+              <button class="btn btn-primary" onclick="saveAdminProduct()">Сохранить товар</button>
+              <button class="btn btn-outline" id="cancelEditBtn" style="display:none;" onclick="cancelEditProduct()">Отмена</button>
+              <button class="btn btn-reset" onclick="resetToInitialDefaults()">Сбросить к исходным</button>
+            </div>
+          </div>
+
+          <!-- Список товаров -->
+          <div class="admin-table-card">
+            <h3>Список товаров в магазине (<span id="adminTotalCount">0</span>)</h3>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Фото</th>
+                    <th>Название</th>
+                    <th>Категория</th>
+                    <th>Цена (₸)</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ — ПРЯМОЙ ПЕРЕХОД В WHATSAPP -->
+  <div class="modal-overlay" id="cartModal" onclick="closeCartModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>🛒 Корзина с товарами</h3>
+        <button class="close-btn" onclick="closeCartModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItemsList" class="cart-items-container"></div>
+
+        <div class="cart-summary">
+          <div class="summary-line">
+            <span>Итого к оплате:</span>
+            <span class="total-price" id="cartTotalPrice">0 ₸</span>
+          </div>
+
+          <div class="direct-checkout-box">
+            <button type="button" class="btn btn-whatsapp w-100 direct-wa-btn" onclick="directOrderToWhatsApp()">
+              <span>📲 Оформить заказ сразу в WhatsApp</span>
+            </button>
+            <p class="direct-wa-note">Никаких лишних полей — список выбранных товаров сразу откроется в диалоге WhatsApp с магазином «Гулмира цветы».</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПОДВАЛ / FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-col">
+        <div class="footer-logo">🌸 Гулмира цветы</div>
+        <p>Ёлки, комнатные декоративные цветы, саженцы и удобрения по доступным ценам в тенге.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Быстрые разделы</h4>
+        <ul class="footer-links">
+          <li><a href="#home" onclick="navigateTo('home')">Каталог товаров</a></li>
+          <li><a href="#elka" onclick="navigateTo('elka')">Праздничные ёлки</a></li>
+          <li><a href="#decorative" onclick="navigateTo('decorative')">Декоративные цветы</a></li>
+          <li><a href="#outdoor" onclick="navigateTo('outdoor')">Уличные цветы</a></li>
+          <li><a href="#blooming" onclick="navigateTo('blooming')">Цветущие цветы</a></li>
+          <li><a href="#fertilizers" onclick="navigateTo('fertilizers')">Удобрения</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <p>📞 WhatsApp / Тел: <a href="https://wa.me/77782839899">+7 778 283 98 99</a></p>
+        <p>📱 Доп. WhatsApp: <a href="https://wa.me/77085006666">+7 708 500 6666</a></p>
+        <p>📸 Instagram: <a href="https://instagram.com/svety_gul_gulmira8831" target="_blank">@svety_gul_gulmira8831</a></p>
+        <p>🎵 TikTok: <a href="https://tiktok.com/@svety_gul_gulmira8831" target="_blank">@svety_gul_gulmira8831</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Магазин «Гулмира цветы». Все права защищены. · <a href="#admin" onclick="navigateTo('admin')" class="footer-admin-link">Вход для продавца</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
